@@ -1,0 +1,63 @@
+{
+  "nome": "Bayside Digital",
+  "slug": "bayside-cinematic",
+  "negocio": "One-person web design service: phone-first websites for local shops, restaurants, food trucks, auto shops, lawn care and trades",
+  "publico": "Owners of small local businesses who run the business themselves, often with no website or only a social media page. Sariaya first, owners anywhere online welcome. They judge on a phone in a few seconds.",
+  "identidade": {
+    "cores": {
+      "fundo": "#0b0c0e",
+      "texto": "#ecebe6",
+      "acento": "#8fc7d4"
+    },
+    "fontes": {
+      "titulo": "Instrument Serif",
+      "texto": "Geist"
+    },
+    "clima": [
+      "cinematic",
+      "warm",
+      "direct"
+    ],
+    "tema": "dark"
+  },
+  "logo": "",
+  "copy": {
+    "frase_abertura": "They searched for you. They found nothing.",
+    "diferenciais": [
+      "one person, from first message to launch, no agency layers",
+      "fast turnaround",
+      "every site built for the phone first",
+      "leads with the customer's first question: are you open, what do you sell, how do I reach you"
+    ],
+    "textos_prontos": "Taken from bayside-digital/src/data/site-config.ts (owner-approved copy)",
+    "depoimentos_reais": []
+  },
+  "referencias": [
+    "Course template site-cinematografico (scroll-played opening video)"
+  ],
+  "whatsapp": {
+    "numero": "",
+    "mensagem": "Hi Bayside Digital, I'd like to ask about a website for my business."
+  },
+  "email_contato": "",
+  "facebook": "",
+  "secoes": [
+    "home: cinematic opening, problem, what I build, selected work, process, CTA",
+    "work: 4 demo sites",
+    "services: 3 business types + process",
+    "about: how I work + story placeholder",
+    "contact: form + WhatsApp / email / Facebook"
+  ],
+  "conceito": "A customer's phone lights up, and the shop behind it comes alive.",
+  "modelos": {
+    "video": "higgsfield kling3_0_turbo (8s, 1080p, 16:9, image-to-video)",
+    "imagem": "higgsfield gpt_image_2_6 (16:9)"
+  },
+  "restricoes": [
+    "no prices or packages",
+    "no invented testimonials, clients, numbers, awards or personal background",
+    "demo sites are concept demos, always labelled Demo",
+    "never a photo of a mechanic",
+    "contacts blank until the owner provides them: show Coming soon"
+  ]
+}
