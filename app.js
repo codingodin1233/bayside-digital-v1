@@ -1,147 +1,171 @@
 (() => {
   const S = window.SITE || {};
-  const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const celular = matchMedia("(max-width: 760px)").matches;
+  const root = document.documentElement;
+  root.classList.add("js");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const phone = matchMedia("(max-width: 760px)").matches;
 
-
-  /* ── Scrolling that plays the video ─────────────────────────────────────────── */
+  /* ── Scroll-driven opening film ─────────────────────────────────────── */
   const cine = document.querySelector(".cine");
   const canvas = cine && cine.querySelector(".cine-canvas");
   if (cine && canvas && S.frames && S.frames.total) {
     const ctx = canvas.getContext("2d");
     const total = S.frames.total;
-    const padrao = celular ? S.frames.mobile : S.frames.desktop;
-    const src = (i) => padrao.replace("{n}", String(i + 1).padStart(4, "0"));
-    const quadros = new Array(total);
-    const momentos = [...cine.querySelectorAll(".momento")];
-    let alvo = 0, atual = 0, desenhado = -1;
+    const pattern = phone ? S.frames.mobile : S.frames.desktop;
+    const src = (i) => pattern.replace("{n}", String(i + 1).padStart(4, "0"));
+    const frames = new Array(total);
+    const moments = [...cine.querySelectorAll(".moment")];
+    let target = 0, current = 0, drawn = -1;
 
-    const carregar = (i) => {
-      if (quadros[i]) return quadros[i];
+    const load = (i) => {
+      if (frames[i]) return frames[i];
       const img = new Image();
       img.decoding = "async";
       img.src = src(i);
-      img.onload = () => { if (Math.round(atual) === i || desenhado === -1) desenhar(i, true); };
-      return (quadros[i] = img);
+      img.onload = () => { if (Math.round(current) === i || drawn === -1) draw(i, true); };
+      return (frames[i] = img);
     };
 
-    // Load in passes (1 every 8, then 1 every 4…) to cover the entire film early
-    carregar(0);
-    if (!reduzir) {
-      const fila = [];
-      for (const passo of [8, 4, 2, 1]) for (let i = 0; i < total; i += passo) if (!fila.includes(i)) fila.push(i);
+    // Load in passes (every 8th, then every 4th…) so the whole film is covered early
+    load(0);
+    if (!reduce) {
+      const queue = [];
+      for (const step of [8, 4, 2, 1]) for (let i = 0; i < total; i += step) if (!queue.includes(i)) queue.push(i);
       let k = 0;
-      const lote = () => { for (let n = 0; n < 6 && k < fila.length; n++) carregar(fila[k++]); if (k < fila.length) setTimeout(lote, 40); };
-      lote();
+      const batch = () => { for (let n = 0; n < 6 && k < queue.length; n++) load(queue[k++]); if (k < queue.length) setTimeout(batch, 40); };
+      batch();
+    } else {
+      load(total - 1);
     }
 
-    const pronto = (i) => quadros[i] && quadros[i].complete && quadros[i].naturalWidth;
-    const maisProximo = (i) => {
+    const ready = (i) => frames[i] && frames[i].complete && frames[i].naturalWidth;
+    const nearest = (i) => {
       for (let d = 0; d < total; d++) {
-        if (pronto(i - d)) return i - d;
-        if (pronto(i + d)) return i + d;
+        if (ready(i - d)) return i - d;
+        if (ready(i + d)) return i + d;
       }
       return -1;
     };
 
-    const ajustar = () => {
+    const fit = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(canvas.clientWidth * dpr);
       canvas.height = Math.round(canvas.clientHeight * dpr);
-      desenhado = -1;
-      desenhar(Math.round(atual), true);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high"; // default is "low", which shows pixels when frames are scaled up
+      drawn = -1;
+      draw(Math.round(current), true);
     };
 
-    function desenhar(i, forcar) {
-      const j = maisProximo(i);
-      if (j < 0 || (j === desenhado && !forcar)) return;
-      const img = quadros[j];
+    // Desktop: phone sits right of centre so the text card on the left never covers it.
+    function draw(i, force) {
+      const j = nearest(i);
+      if (j < 0 || (j === drawn && !force)) return;
+      const img = frames[j];
       const cw = canvas.width, ch = canvas.height;
-      const escala = Math.max(cw / img.naturalWidth, ch / img.naturalHeight); // "cover"
-      const w = img.naturalWidth * escala, h = img.naturalHeight * escala;
-      ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
-      desenhado = j;
+      const wide = cw / ch > 1.1;
+      if (cw / ch < 0.8) {
+        // Portrait phone: show the whole phone in the upper part, above the text card
+        const s = Math.min((ch * 0.6) / img.naturalHeight, (cw * 2.4) / img.naturalWidth);
+        const w = img.naturalWidth * s, h = img.naturalHeight * s;
+        ctx.fillStyle = "#0e1014";
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.drawImage(img, (cw - w) / 2, ch * 0.06, w, h);
+        const fade = ctx.createLinearGradient(0, ch * 0.06 + h * 0.7, 0, ch * 0.06 + h);
+        fade.addColorStop(0, "rgba(14,16,20,0)");
+        fade.addColorStop(1, "#0e1014");
+        ctx.fillStyle = fade;
+        ctx.fillRect(0, ch * 0.06 + h * 0.7, cw, h * 0.3 + 2);
+        drawn = j;
+        return;
+      }
+      const zoom = wide ? 1.1 : 1;
+      const scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight) * zoom;
+      const w = img.naturalWidth * scale, h = img.naturalHeight * scale;
+      // Push the film right; the strip it uncovers on the left sits under the darkest part of the scrim
+      const shift = wide ? cw * 0.13 : 0;
+      ctx.fillStyle = "#0e1014";
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.drawImage(img, (cw - w) / 2 + shift, (ch - h) / 2, w, h);
+      drawn = j;
     }
 
-    const progresso = () => {
+    const progress = () => {
       const r = cine.getBoundingClientRect();
-      const curso = cine.offsetHeight - innerHeight;
-      return Math.min(1, Math.max(0, -r.top / (curso || 1)));
+      const run = cine.offsetHeight - innerHeight;
+      return Math.min(1, Math.max(0, -r.top / (run || 1)));
     };
 
-    const atualizarMomentos = (p) => {
-      for (const m of momentos) {
-        const de = parseFloat(m.dataset.de || 0), ate = parseFloat(m.dataset.ate || 1);
-        m.classList.toggle("ativo", p >= de && (p < ate || (ate >= 1 && p >= 1)));
-      }
-      cine.classList.toggle("andou", p > 0.02);
+    const setMoments = (p) => {
+      moments.forEach((m) => {
+        const from = parseFloat(m.dataset.from || 0), to = parseFloat(m.dataset.to || 1);
+        const on = p >= from && (p < to || (to >= 1 && p >= 1));
+        m.classList.toggle("on", on);
+      });
+      const active = moments.findIndex((m) => m.classList.contains("on"));
+      cine.querySelectorAll(".moment").forEach((m) => m.querySelectorAll(".step-dots i").forEach((d, k) => d.classList.toggle("on", k <= active)));
+      cine.classList.toggle("moved", p > 0.02);
     };
 
-    const quadro = () => {
-      alvo = progresso() * (total - 1);
-      atual += (alvo - atual) * 0.18; // smooths: film feeling, not slide
-      if (Math.abs(alvo - atual) < 0.05) atual = alvo;
-      desenhar(Math.round(atual));
-      atualizarMomentos(atual / (total - 1));
-      requestAnimationFrame(quadro);
+    const tick = () => {
+      target = progress() * (total - 1);
+      current += (target - current) * 0.18; // eased: feels like film, not slides
+      if (Math.abs(target - current) < 0.05) current = target;
+      draw(Math.round(current));
+      setMoments(current / (total - 1));
+      requestAnimationFrame(tick);
     };
 
-    addEventListener("resize", ajustar);
-    ajustar();
-    if (reduzir) atualizarMomentos(0);
-    else requestAnimationFrame(quadro);
+    addEventListener("resize", fit);
+    fit();
+    if (reduce) {
+      // No scrubbing: show the finished frame and every message at once
+      const showEnd = () => draw(total - 1, true);
+      frames[total - 1].addEventListener("load", showEnd);
+      showEnd();
+      moments.forEach((m) => m.classList.add("on"));
+      cine.classList.add("still");
+    } else requestAnimationFrame(tick);
   }
 
-  /*  ── Light parallax in the arts ────────────────────────────────────────────  */
-  const artes = reduzir ? [] : [...document.querySelectorAll(".arte")];
-  if (artes.length) {
-    const mover = () => {
-      for (const a of artes) {
-        const r = a.parentElement.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > innerHeight) continue;
-        const c = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-        a.style.transform = `translate3d(0, ${(c * -60).toFixed(1)}px, 0) scale(1.08)`;
-      }
-    };
-    addEventListener("scroll", () => requestAnimationFrame(mover), { passive: true });
-    mover();
-  }
-
-  /*  ── Top, reveal and year ────────────────────────────────────────────────  */
-  const topo = document.querySelector(".topo");
+  /* ── Header, reveal, year ───────────────────────────────────────────── */
+  const top = document.querySelector(".top");
   const whats = document.querySelector(".whats");
-  let formNaTela = false; // the floating button retracts so as not to cover the "Send"
-  const aoRolar = () => {
-    topo && topo.classList.toggle("rolou", scrollY > 40);
-    whats && whats.classList.toggle("visivel", scrollY > innerHeight * 0.6 && !formNaTela);
+  let formVisible = false; // floating button steps aside so it never covers "Send"
+  // Header stays transparent for the whole opening film (both scroll directions),
+  // and turns solid only once the page scrolls past the film's last frame.
+  const filmEnd = () => (cine ? cine.offsetTop + cine.offsetHeight - innerHeight : 0);
+  const onScroll = () => {
+    top && top.classList.toggle("scrolled", scrollY > Math.max(24, filmEnd() + 8));
+    whats && whats.classList.toggle("show", scrollY > innerHeight * 0.6 && !formVisible);
   };
   const formEl = document.querySelector(".form");
-  if (formEl) new IntersectionObserver(([e]) => { formNaTela = e.isIntersecting; aoRolar(); }).observe(formEl);
-  addEventListener("scroll", aoRolar, { passive: true });
-  aoRolar();
+  if (formEl) new IntersectionObserver(([e]) => { formVisible = e.isIntersecting; onScroll(); }).observe(formEl);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
   const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add("visto"); io.unobserve(e.target); }
-  }), { threshold: 0.18 });
-  document.querySelectorAll(".revelar").forEach((el) => io.observe(el));
-  document.querySelectorAll("[data-ano]").forEach((el) => (el.textContent = new Date().getFullYear()));
+    if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); }
+  }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
-  /*  ── WhatsApp ───────────────────────────────────────────────────────────  */
-  const numWhats = String((S.whatsapp && S.whatsapp.numero) || "").replace(/\D/g, "");
-  const linkWhats = numWhats ? `https://wa.me/${numWhats}?text=${encodeURIComponent(S.whatsapp.mensagem || "")}` : "";
+  /* ── WhatsApp ───────────────────────────────────────────────────────── */
+  const waNumber = String((S.whatsapp && S.whatsapp.number) || "").replace(/\D/g, "");
+  const waLink = waNumber ? `https://wa.me/${waNumber}?text=${encodeURIComponent(S.whatsapp.message || "")}` : "";
   if (whats) {
-    if (linkWhats) whats.href = linkWhats;
+    if (waLink) whats.href = waLink;
     else whats.remove(); // no number yet: no floating button
   }
 
-  /*  ── Contact channels (Contact page): filled from config.js, "Coming soon" when empty ──  */
-  const emailDestino = String((S.contato && S.contato.email) || "").trim();
+  /* ── Contact channels: filled from config.js, "Coming soon" when empty ── */
+  const email = String((S.contact && S.contact.email) || "").trim();
   const fb = String(S.facebook || "").trim();
-  const linkFb = !fb ? "" : /^https?:\/\//.test(fb) ? fb : `https://facebook.com/${fb.replace(/^@/, "").replace(/^(www\.)?facebook\.com\//, "")}`;
-  const canais = { whatsapp: linkWhats, email: emailDestino ? `mailto:${emailDestino}` : "", facebook: linkFb };
-  document.querySelectorAll("[data-canal]").forEach((el) => {
-    const href = canais[el.dataset.canal];
-    const dica = el.querySelector("span");
+  const fbLink = !fb ? "" : /^https?:\/\//.test(fb) ? fb : `https://facebook.com/${fb.replace(/^@/, "").replace(/^(www\.)?facebook\.com\//, "")}`;
+  const links = { whatsapp: waLink, email: email ? `mailto:${email}` : "", facebook: fbLink };
+  document.querySelectorAll("[data-channel]").forEach((el) => {
+    const href = links[el.dataset.channel];
+    const hint = el.querySelector("span");
     if (href) {
       const a = document.createElement("a");
       a.className = el.className;
@@ -150,103 +174,81 @@
       if (!href.startsWith("mailto:")) { a.target = "_blank"; a.rel = "noopener"; }
       el.replaceWith(a);
     } else {
-      el.classList.add("em-breve");
-      if (dica) dica.textContent = "Coming soon";
+      el.classList.add("soon");
+      if (hint) hint.textContent = "Coming soon";
     }
   });
 
-  /*  ── Mobile menu ───────────────────────────────────────────────────────  */
-  const menuBotao = document.querySelector(".menu-botao");
-  if (topo && menuBotao) {
-    const alternar = (abrir) => {
-      topo.classList.toggle("aberto", abrir);
-      menuBotao.setAttribute("aria-expanded", String(abrir));
-      menuBotao.querySelector("span").textContent = abrir ? "Close" : "Menu";
-      document.body.style.overflow = abrir ? "hidden" : "";
+  /* ── Mobile menu ────────────────────────────────────────────────────── */
+  const menuBtn = document.querySelector(".menu-btn");
+  if (top && menuBtn) {
+    const toggle = (open) => {
+      top.classList.toggle("open", open);
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      document.body.style.overflow = open ? "hidden" : "";
     };
-    menuBotao.addEventListener("click", () => alternar(!topo.classList.contains("aberto")));
-    addEventListener("keydown", (e) => { if (e.key === "Escape" && topo.classList.contains("aberto")) { alternar(false); menuBotao.focus(); } });
-    document.querySelectorAll(".menu a").forEach((a) => a.addEventListener("click", () => alternar(false)));
+    menuBtn.addEventListener("click", () => toggle(!top.classList.contains("open")));
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && top.classList.contains("open")) { toggle(false); menuBtn.focus(); } });
+    document.querySelectorAll(".nav a").forEach((a) => a.addEventListener("click", () => toggle(false)));
   }
 
-  /*  ── Cursor light: small warm light source that follows the mouse ─────────  */
-  if (!reduzir && matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    const luz = document.createElement("div");
-    luz.className = "luz";
-    luz.setAttribute("aria-hidden", "true");
-    document.body.appendChild(luz);
-    let lx = innerWidth / 2, ly = innerHeight / 2, x = lx, y = ly, rodando = false;
-    const seguir = () => {
-      x += (lx - x) * 0.2; y += (ly - y) * 0.2; // slight lag: feels like light, not a pointer
-      luz.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-      if (Math.abs(lx - x) > 0.3 || Math.abs(ly - y) > 0.3) requestAnimationFrame(seguir);
-      else rodando = false;
-    };
-    addEventListener("pointermove", (e) => {
-      lx = e.clientX; ly = e.clientY;
-      luz.classList.add("ligada");
-      if (!rodando) { rodando = true; requestAnimationFrame(seguir); }
-    }, { passive: true });
-    document.documentElement.addEventListener("pointerleave", () => luz.classList.remove("ligada"));
-  }
-
-  /*  ── Form → e-mail ────────────────────────────────────────────────  */
+  /* ── Form → email ───────────────────────────────────────────────────── */
   const form = document.querySelector(".form");
-  if (form && S.contato && !emailDestino) {
-    // No destination e-mail yet: keep the form visible but switched off
-    const botaoForm = form.querySelector("button[type=submit]");
-    botaoForm.disabled = true;
-    botaoForm.classList.add("indisponivel");
-    const aviso = document.createElement("p");
-    aviso.className = "form-aviso campo--inteiro";
-    aviso.textContent = "The form is being set up. Coming soon.";
-    form.appendChild(aviso);
+  if (form && !email) {
+    // No destination email yet: form stays visible but switched off
+    const btn = form.querySelector("button[type=submit]");
+    btn.disabled = true;
+    const note = document.createElement("p");
+    note.className = "form-note";
+    note.textContent = "The form is being set up. Coming soon.";
+    form.appendChild(note);
   }
-  if (form && S.contato && emailDestino) {
+  if (form && email) {
     const status = form.querySelector(".form-status");
-    const botao = form.querySelector("button[type=submit]");
-    const avisar = (txt, tipo) => { status.textContent = txt; status.className = `form-status campo--inteiro ${tipo || ""}`; };
+    const btn = form.querySelector("button[type=submit]");
+    const say = (txt, kind) => { status.textContent = txt; status.className = `form-status ${kind || ""}`; };
 
     form.addEventListener("submit", async (ev) => {
       ev.preventDefault();
-      if (form.elements._honey.value) return; // robot
-      let valido = true;
-      form.querySelectorAll("[required]").forEach((c) => {
-        const ok = c.type === "email" ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.value) : c.value.trim().length > 1;
-        c.closest(".campo").classList.toggle("erro", !ok);
-        if (!ok) valido = false;
+      if (form.elements._honey.value) return; // bot
+      let valid = true;
+      form.querySelectorAll("[required]").forEach((f) => {
+        const ok = f.type === "email" ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value) : f.value.trim().length > 1;
+        f.closest(".field").classList.toggle("error", !ok);
+        if (!ok) valid = false;
       });
-      if (!valido) return avisar("Check the highlighted fields.", "falha");
+      if (!valid) return say("Check the highlighted fields.", "fail");
 
-      const dados = Object.fromEntries(new FormData(form));
-      delete dados._honey;
-      const assunto = S.contato.assunto || `New contact through the website ${S.nome || ""}`;
-      let url, corpo;
-      if (S.contato.web3formsChave) {
+      const data = Object.fromEntries(new FormData(form));
+      delete data._honey;
+      const subject = S.contact.subject || `New enquiry through ${S.name || "the website"}`;
+      let url, body;
+      if (S.contact.web3formsKey) {
         url = "https://api.web3forms.com/submit";
-        corpo = { access_key: S.contato.web3formsChave, subject: assunto, from_name: S.nome, ...dados };
+        body = { access_key: S.contact.web3formsKey, subject, from_name: S.name, ...data };
       } else {
-        url = `https://formsubmit.co/ajax/${encodeURIComponent(S.contato.email)}`;
-        corpo = { _subject: assunto, _template: "table", _captcha: "false", ...dados };
+        url = `https://formsubmit.co/ajax/${encodeURIComponent(email)}`;
+        body = { _subject: subject, _template: "table", _captcha: "false", ...data };
       }
 
-      botao.disabled = true;
-      avisar("Sending…");
+      btn.disabled = true;
+      say("Sending…");
       try {
         const r = await fetch(url, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(corpo),
+          body: JSON.stringify(body),
         });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || j.success === false || j.success === "false") throw new Error(j.message || r.status);
         form.reset();
-        avisar("We have received your contact. We will speak with you soon.", "ok");
+        say("Got it. I'll reply soon with how your site could work.", "ok");
       } catch (e) {
         console.warn("Form submission failed:", e);
-        avisar("It was not possible to send now. Contact us on WhatsApp.", "falha");
+        say("It didn't send. Please try again, or use another channel on this page.", "fail");
       } finally {
-        botao.disabled = false;
+        btn.disabled = false;
       }
     });
   }

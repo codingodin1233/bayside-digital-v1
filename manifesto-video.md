@@ -1,22 +1,23 @@
-# Video manifest — opening scroll film
+# Video manifest — opening scroll film (v2)
 
 | Item | Value |
 |---|---|
-| Purpose | Home page opening: the video scrubs with scroll inside `.cine` (440vh) |
-| Source | `source/opening.mp4` (original, not modified) |
-| Model | Higgsfield `kling3_0_turbo`, image-to-video, start image `source/key-frame.png` (`gpt_image_2_6`, high, 2K) |
-| Requested | 8 s, 1080p, 16:9, no audio requested (file carries an AAC track; unused, frames only) |
-| Actual | 1912×1080, 24 fps, 193 frames, 8.04 s, 9.2 MB |
-| Frames | 160 WebP via `fatiar_frames.sh`: desktop 1920×1084 (6.5 MB), mobile 960 high (4.7 MB) |
-| Poster / og:image | `site/assets/frames/desktop/f_0001.webp` |
-| Credits | key frame 2 + video 16 |
+| Purpose | Home page opening: the video scrubs with scroll inside `.cine` (420vh) |
+| Source | `source/v2/opening-v2.mp4` (original, not modified) |
+| Model | Higgsfield `kling_o3_flf` (Kling 3.0 Omni Frames), pro mode, 8 s, 16:9, sound off |
+| Start / end frames | Gemini previews approved by Jam: `gemini imgae/image_2745f79.jpg` (start), `gemini imgae/image_b16bf413.jpg` (end) |
+| Actual | 1948×1064, 24 fps, 193 frames, 8.04 s, 5.9 MB |
+| Upscale | `source/v2/opening-v2-4k.mp4`: Higgsfield `bytedance_video_upscale`, 4k, standard, preset aigc, 3950×2160. Quoted 4 credits, **charged 6.43** (job `559bcdbb-01cd-4334-900a-6918b3b153d5`) |
+| Frames | 193 WebP cut from the 4K file (lanczos): desktop 2560 wide q82 (6.8 MB), mobile 1280 wide q80 (2.6 MB) |
+| Poster / og:image | `assets/frames/desktop/f_0193.webp` (finished site on the phone) |
+| Credits | 10 (145.25 to 135.25), job `0caadcd0-bb94-4edb-a3a3-267d15f7b5b3`, 2026-12-05 |
 
-## Script (3 thirds = 3 scroll moments)
-1. Macro of the glowing phone on a wooden counter → "They searched for you. They found nothing."
-2. Pull-back reveals counter, jars, brass bell, pendant lights → hours, menu, location, one-tap call
-3. Settles on a warm small-shop interior, phone a small glow in the center → "Let your customers find you." + CTA
+## Script (3 scroll moments)
+1. 0–36%: empty phone, blank UI pieces floating. Text: "Your customers look you up on their phone. Right now they find nothing."
+2. 40–72%: lime edge sweep, pieces snap onto the screen. Text: "I build what they're looking for: hours, menu, map, one-tap call."
+3. 78–100%: phone faces the camera, finished site, lime glow. Text: "Phone-first websites for local businesses. Built in Sariaya." + CTA.
 
 ## Review
-Checked frames 0 / 64 / 128 / 192: single continuous shot, no cuts, no people, no watermark, lighting consistent. Jar labels show faint pseudo-letters (tiny, blurred; accepted). Scrub tested in browser in both directions.
+Contact sheet checked every 24 frames. Single continuous shot, no text, no people, no watermark. The assembly in the middle is fast and slightly soft while the pieces move (accepted). Desktop draws the film 10% zoomed and shifted right, so the text card on the left never covers the phone. Portrait phones draw the whole phone in the top 60%.
 
-Prompts used: see `prompts-used.md`.
+Prompt used: see `prompts-used.md`.
