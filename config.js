@@ -21,5 +21,14 @@ window.SITE = {
   },
 
   // Opening film (frames cut from source/v2/opening-v2-4k.mp4)
-  frames: { total: 193, desktop: "assets/frames/desktop/f_{n}.webp", mobile: "assets/frames/mobile/f_{n}.webp" },
+  // AVIF sets are used where the browser supports AVIF; the WebP sets are the fallback.
+  // mobileAvif frames keep only the middle half of the film (mobileAvifCrop), the part a portrait phone shows.
+  frames: {
+    total: 193,
+    desktop: "assets/frames/desktop/f_{n}.webp",
+    mobile: "assets/frames/mobile/f_{n}.webp",
+    desktopAvif: "assets/frames/desktop-avif/f_{n}.avif",
+    mobileAvif: "assets/frames/mobile-avif/f_{n}.avif",
+    mobileAvifCrop: 0.5,
+  },
 };

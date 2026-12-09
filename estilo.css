@@ -69,7 +69,7 @@ h1, h2, h3 {
   color: var(--t1);
   text-wrap: balance;
 }
-h1 { font-size: clamp(40px, 6.2vw, 80px); line-height: 1.02; letter-spacing: -0.035em; }
+h1 { font-size: clamp(34px, 6.2vw, 80px); line-height: 1.02; letter-spacing: -0.035em; }
 h2 { font-size: clamp(32px, 4.2vw, 52px); line-height: 1.06; letter-spacing: -0.03em; }
 h3 { font-size: clamp(20px, 1.6vw, 24px); line-height: 1.25; letter-spacing: -0.02em; }
 p { margin: 0; color: var(--t2); text-wrap: pretty; max-width: 62ch; }
@@ -174,7 +174,7 @@ h1:has(.em), h2:has(.em) { color: var(--t3); }
 .cine.moved .cine-hint { opacity: 0; }
 
 /* ── Sections ────────────────────────────────────────────────────────── */
-.section { padding-block: clamp(80px, 10vw, 128px); }
+.section { padding-block: clamp(56px, 10vw, 128px); }
 .section + .section { border-top: 1px solid var(--line); }
 /* Alternating band: every other topic sits on its own shade so sections read as separate */
 .band { background: var(--band); }
@@ -261,14 +261,14 @@ h1:has(.em), h2:has(.em) { color: var(--t3); }
 @keyframes drift-b { 50% { transform: translate(30%, -20%) scale(0.85); } to { transform: translate(55%, 15%) scale(1.1); } }
 
 /* Page head (subpages) */
-.page-head { position: relative; overflow: hidden; isolation: isolate; padding: clamp(144px, 18vw, 208px) 0 clamp(64px, 8vw, 96px); border-bottom: 1px solid var(--line); }
+.page-head { position: relative; overflow: hidden; isolation: isolate; padding: clamp(120px, 18vw, 208px) 0 clamp(48px, 8vw, 96px); border-bottom: 1px solid var(--line); }
 .page-head .head { margin-bottom: 0; }
 
 /* Services page rows reuse .type; About facts */
 .facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-6); margin: 0; }
 .facts div { padding: var(--s-6); border-radius: var(--r); background: var(--surface); box-shadow: var(--lift); display: grid; gap: var(--s-1); }
 .facts dt { color: var(--t3); font-size: 14px; }
-.facts dd { margin: 0; font: 500 20px/1.3 var(--f-head); letter-spacing: -0.015em; }
+.facts dd { margin: 0; font: 500 20px/1.3 var(--f-head); letter-spacing: -0.015em; text-wrap: balance; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6); align-items: start; }
 .draft { padding: var(--s-8); border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: var(--s-3); }
 .draft .tag {
@@ -514,8 +514,13 @@ a.channel { transition: transform 0.4s var(--ease), background 0.4s, box-shadow 
 .cine.still .moment { position: relative; bottom: auto; }
 .cine.still .step-dots, .cine.still .cine-hint { display: none; }
 
+/* Reduced motion: nothing slides, drifts, zooms or loops. Fades and colour changes stay,
+   so hovers, the open card and new content still read as a change of state. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
-  .js .reveal { opacity: 1; transform: none; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition-property: opacity, visibility, color, background-color, border-color, box-shadow, filter, stroke-dashoffset !important;
+  }
+  .js .reveal { transform: none; transition-duration: 0.4s; }
   .js :is(.section .head h2, .cta-in h2, .page-head h1) { opacity: 1; }
 }

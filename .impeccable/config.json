@@ -81,6 +81,24 @@
         ],
         "createdAt": "2026-12-09T02:48:28.070Z",
         "reason": "Claude verified 2026-12-09: full-width .section strips have padding-block clamp(80px,10vw,128px) and .wrap gutter insets text; rendered URL scans at 1280 and 390 report 0 cramped-padding"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "services.html"
+        ],
+        "createdAt": "2026-12-09T05:54:00.965Z",
+        "reason": "user confirmed 2026-12-09: likes the large heading on laptop; phone size reduced separately"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "about.html"
+        ],
+        "createdAt": "2026-12-09T05:54:01.318Z",
+        "reason": "user confirmed 2026-12-09: likes the large heading on laptop; phone size reduced separately"
       }
     ]
   }

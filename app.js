@@ -10,33 +10,54 @@
   const canvas = cine && cine.querySelector(".cine-canvas");
   if (cine && canvas && S.frames && S.frames.total) {
     const ctx = canvas.getContext("2d");
-    const total = S.frames.total;
-    const pattern = phone ? S.frames.mobile : S.frames.desktop;
-    const src = (i) => pattern.replace("{n}", String(i + 1).padStart(4, "0"));
-    const frames = new Array(total);
+    const F = S.frames;
+    const total = F.total;
     const moments = [...cine.querySelectorAll(".moment")];
     let target = 0, current = 0, drawn = -1;
 
-    const load = (i) => {
-      if (frames[i]) return frames[i];
-      const img = new Image();
-      img.decoding = "async";
-      img.src = src(i);
-      img.onload = () => { if (Math.round(current) === i || drawn === -1) draw(i, true); };
-      return (frames[i] = img);
+    // Which frames to load. AVIF frames are about a third the size of the WebP ones at the same look.
+    // A portrait phone only ever shows the middle of the film, so it gets frames cut to that middle part
+    // (crop = share of the full width kept). Browsers without AVIF get the original WebP frames.
+    let avif = false, set = null, frames = [], run = 0;
+    const portrait = () => innerWidth / innerHeight < 0.8;
+    const pick = () => {
+      if (avif && phone && portrait() && F.mobileAvif) return { pattern: F.mobileAvif, crop: F.mobileAvifCrop || 1 };
+      if (avif && !phone && F.desktopAvif) return { pattern: F.desktopAvif, crop: 1 };
+      return { pattern: phone ? F.mobile : F.desktop, crop: 1 };
     };
 
-    // Load in passes (every 8th, then every 4th…) so the whole film is covered early
-    load(0);
-    if (!reduce) {
-      const queue = [];
-      for (const step of [8, 4, 2, 1]) for (let i = 0; i < total; i += step) if (!queue.includes(i)) queue.push(i);
-      let k = 0;
-      const batch = () => { for (let n = 0; n < 6 && k < queue.length; n++) load(queue[k++]); if (k < queue.length) setTimeout(batch, 40); };
-      batch();
-    } else {
-      load(total - 1);
-    }
+    const start = () => {
+      const next = pick();
+      if (set && next.pattern === set.pattern) return;
+      set = next;
+      frames = new Array(total);
+      drawn = -1;
+      const mine = ++run; // a newer start() (after a rotate) stops this one's loading
+      const src = (i) => set.pattern.replace("{n}", String(i + 1).padStart(4, "0"));
+      const load = (i) => {
+        if (frames[i]) return frames[i];
+        const img = new Image();
+        img.decoding = "async";
+        img.src = src(i);
+        img.onload = () => { if (mine === run && (Math.round(current) === i || drawn === -1 || reduce)) draw(reduce ? total - 1 : i, true); };
+        return (frames[i] = img);
+      };
+      // Load in passes (every 8th, then every 4th…) so the whole film is covered early
+      load(0);
+      if (!reduce) {
+        const queue = [];
+        for (const step of [8, 4, 2, 1]) for (let i = 0; i < total; i += step) if (!queue.includes(i)) queue.push(i);
+        let k = 0;
+        const batch = () => { if (mine !== run) return; for (let n = 0; n < 6 && k < queue.length; n++) load(queue[k++]); if (k < queue.length) setTimeout(batch, 40); };
+        batch();
+      } else {
+        load(total - 1);
+      }
+    };
+
+    const probe = new Image();
+    probe.onload = probe.onerror = () => { avif = probe.naturalWidth > 0; start(); };
+    probe.src = "data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAAD5bWV0YQAAAAAAAAAvaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAFBpY3R1cmVIYW5kbGVyAAAAAA5waXRtAAAAAAABAAAAHmlsb2MAAAAARAAAAQABAAAAAQAAASEAAAAVAAAAKGlpbmYAAAAAAAEAAAAaaW5mZQIAAAAAAQAAYXYwMUNvbG9yAAAAAGppcHJwAAAAS2lwY28AAAAUaXNwZQAAAAAAAAACAAAAAgAAABBwaXhpAAAAAAMICAgAAAAMYXYxQ4EADAAAAAATY29scm5jbHgAAgACAAIAAAAAF2lwbWEAAAAAAAAAAQABBAECgwQAAAAdbWRhdAoFGAA2wCAyDByAAABYAABAA1LteA==";
 
     const ready = (i) => frames[i] && frames[i].complete && frames[i].naturalWidth;
     const nearest = (i) => {
@@ -63,11 +84,12 @@
       if (j < 0 || (j === drawn && !force)) return;
       cine.classList.add("ready"); // first real frame: the skeleton fades out
       const img = frames[j];
+      const vw = img.naturalWidth / set.crop; // width of the full film, also when the frame is a cut-out
       const cw = canvas.width, ch = canvas.height;
       const wide = cw / ch > 1.1;
       if (cw / ch < 0.8) {
         // Portrait phone: show the whole phone in the upper part, above the text card
-        const s = Math.min((ch * 0.6) / img.naturalHeight, (cw * 2.4) / img.naturalWidth);
+        const s = Math.min((ch * 0.6) / img.naturalHeight, (cw * 2.4) / vw);
         const w = img.naturalWidth * s, h = img.naturalHeight * s;
         ctx.fillStyle = "#0e1014";
         ctx.fillRect(0, 0, cw, ch);
@@ -81,7 +103,7 @@
         return;
       }
       const zoom = wide ? 1.1 : 1;
-      const scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight) * zoom;
+      const scale = Math.max(cw / vw, ch / img.naturalHeight) * zoom;
       const w = img.naturalWidth * scale, h = img.naturalHeight * scale;
       // Push the film right; the strip it uncovers on the left sits under the darkest part of the scrim
       const shift = wide ? cw * 0.13 : 0;
@@ -117,13 +139,11 @@
       requestAnimationFrame(tick);
     };
 
-    addEventListener("resize", fit);
+    addEventListener("resize", () => { if (set) start(); fit(); });
     fit();
     if (reduce) {
       // No scrubbing: show the finished frame and every message at once
-      const showEnd = () => draw(total - 1, true);
-      frames[total - 1].addEventListener("load", showEnd);
-      showEnd();
+      // (start() draws the last frame as soon as it arrives)
       moments.forEach((m) => m.classList.add("on"));
       cine.classList.add("still");
     } else requestAnimationFrame(tick);
