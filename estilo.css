@@ -288,7 +288,7 @@ a.channel:hover { background: var(--surface-2); }
 .channel span { margin-left: auto; color: var(--t3); font-size: 14px; }
 .channel.soon { opacity: 0.7; }
 .checklist { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-2); color: var(--t2); }
-.checklist li { display: flex; gap: var(--s-3); align-items: baseline; }
+.checklist li { display: flex; gap: var(--s-3); align-items: baseline; text-wrap: pretty; }
 .checklist li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 2px; background: var(--second); transform: translateY(-2px); }
 .form-card { padding: var(--s-8); border-radius: var(--r); background: var(--surface); box-shadow: var(--lift); display: grid; gap: var(--s-6); }
 .form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
