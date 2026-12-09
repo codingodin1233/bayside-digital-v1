@@ -9,7 +9,7 @@ Owners of local shops, restaurants and food trucks, auto shops, lawn care and tr
 ## Confirmed facts (source: bayside-digital/PRODUCT.md, src/data/site-config.ts)
 - Name: Bayside Digital. Location: Sariaya. One person, direct. Fast turnaround. Phone-first builds.
 - Voice: plain, direct, first person ("I build…"), talks about the owner's customers, not technology.
-- Evidence: 4 concept demo sites (not paying clients): Tacos Las Amazonas, Yori Korean BBQ, 10/10 Lawn & Landscape, Speed Auto Repair.
+- Evidence: 4 concept demo sites (not paying clients): Mastervice Autoshop, Tacos Las Amazonas, Yori Korean BBQ, Speed Auto Repair.
 - Process: Talk → Proof → Live.
 
 ## Pages and sections

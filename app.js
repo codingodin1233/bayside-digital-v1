@@ -61,6 +61,7 @@
     function draw(i, force) {
       const j = nearest(i);
       if (j < 0 || (j === drawn && !force)) return;
+      cine.classList.add("ready"); // first real frame: the skeleton fades out
       const img = frames[j];
       const cw = canvas.width, ch = canvas.height;
       const wide = cw / ch > 1.1;
@@ -251,5 +252,55 @@
         btn.disabled = false;
       }
     });
+  }
+
+  /* ── Skeletons: each image shimmers until it has loaded ─────────────── */
+  document.querySelectorAll(".shot-desk > img, .shot-phone > img, .photo > img, .deck-thumb > img").forEach((img) => {
+    const done = () => img.classList.add("ld");
+    if (img.complete && img.naturalWidth) done();
+    else { img.addEventListener("load", done, { once: true }); img.addEventListener("error", done, { once: true }); }
+  });
+
+  /* ── Work deck: one card open, the others folded to the side ─────────── */
+  document.querySelectorAll("[data-deck]").forEach((deck) => {
+    const items = [...deck.querySelectorAll(".deck-item")];
+    const wide = matchMedia("(min-width: 761px)");
+    const open = (k, focus) => {
+      items.forEach((it, i) => {
+        const on = i === k;
+        it.classList.toggle("is-open", on);
+        it.querySelector(".deck-tab").setAttribute("aria-expanded", String(on));
+        // Folded cards on desktop: their link is hidden, so keep it out of the tab order
+        it.querySelector(".deck-panel").inert = wide.matches && !on;
+      });
+      if (focus) items[k].querySelector(".deck-panel").focus({ preventScroll: true });
+    };
+    items.forEach((it, i) => it.querySelector(".deck-tab").addEventListener("click", () => open(i, true)));
+    const sync = () => open(Math.max(0, items.findIndex((it) => it.classList.contains("is-open"))), false);
+    wide.addEventListener("change", sync);
+    sync();
+  });
+
+  /* ── Section headings: enter at the centre, then slide into place (lusion.co) ── */
+  const heads = document.querySelectorAll(".section .head h2, .cta-in h2, .page-head h1");
+  if (reduce || !("animate" in Element.prototype)) heads.forEach((h) => h.classList.add("slid"));
+  else {
+    const slide = (h) => {
+      const wrap = h.closest(".wrap") || h.parentElement;
+      const range = document.createRange();
+      range.selectNodeContents(h);
+      const t = range.getBoundingClientRect(), w = wrap.getBoundingClientRect();
+      const dx = Math.max(0, w.left + w.width / 2 - (t.left + t.width / 2));
+      h.classList.add("slid");
+      h.animate([
+        { opacity: 0, transform: `translate(${dx}px, 24px)`, easing: "cubic-bezier(0.16, 1, 0.3, 1)" },
+        { opacity: 1, transform: `translate(${dx}px, 0)`, offset: 0.4, easing: "cubic-bezier(0.65, 0, 0.35, 1)" },
+        { opacity: 1, transform: "none" },
+      ], { duration: 1500, fill: "backwards" });
+    };
+    const ho = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { ho.unobserve(e.target); slide(e.target); }
+    }), { threshold: 0.5 });
+    heads.forEach((h) => ho.observe(h));
   }
 })();

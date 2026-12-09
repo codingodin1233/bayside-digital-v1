@@ -12,8 +12,9 @@
   /* 60 — dominant */
   --bg: #0e1014;
   /* 30 — secondary (graphite option) */
-  --surface: #15181e;
-  --surface-2: #1c2027;
+  --surface: #171a21;          /* cards: one step lighter than the page so they read as lifted */
+  --surface-2: #1f232b;        /* card hover, chips, tags */
+  --band: #14171c;             /* alternating section background */
   --line: rgb(238 241 245 / 0.08);
   --second: #8a93a3;          /* icons, dividers, quiet marks */
   /* 30% decided 2026-12-05: graphite (steel blue rejected) */
@@ -40,7 +41,9 @@
   --max: 1200px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --lift: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 8px 24px -8px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.3);
+  /* Elevation (light-based depth): 1px lit top edge + a soft shadow with real offset */
+  --lift: 0 1px 0 rgb(255 255 255 / 0.07) inset, 0 12px 32px -12px rgb(0 0 0 / 0.75), 0 2px 6px -1px rgb(0 0 0 / 0.4);
+  --lift-hi: 0 1px 0 rgb(255 255 255 / 0.1) inset, 0 24px 48px -16px rgb(0 0 0 / 0.85), 0 4px 10px -2px rgb(0 0 0 / 0.45);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -73,6 +76,12 @@ p { margin: 0; color: var(--t2); text-wrap: pretty; max-width: 62ch; }
 .lead { font-size: clamp(18px, 1.4vw, 20px); color: var(--t2); }
 .mono { font-family: var(--f-mono); font-size: 13px; letter-spacing: 0; color: var(--t3); }
 
+/* Heading emphasis (decided 2026-12-05, option A): the heading is grey and one short phrase is
+   bright white. Same font. Grey 56% measures 5.6:1 or better on every background here. */
+h1:has(.em), h2:has(.em) { color: var(--t3); }
+.em { color: var(--t1); }
+
+
 .skip { position: absolute; left: var(--s-4); top: -64px; z-index: 100; background: var(--accent); color: var(--on-accent); padding: var(--s-3) var(--s-4); border-radius: var(--r-sm); font-weight: 500; text-decoration: none; }
 .skip:focus { top: var(--s-4); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -94,6 +103,7 @@ p { margin: 0; color: var(--t2); text-wrap: pretty; max-width: 62ch; }
 .btn:hover { transform: translateY(-1px); background: #d4ff66; box-shadow: 0 1px 0 rgb(255 255 255 / 0.35) inset, 0 8px 20px -6px rgb(0 0 0 / 0.7); }
 .btn:active { transform: translateY(0); }
 .btn svg { width: 16px; height: 16px; }
+.btn .arw { margin-right: -4px; }
 .btn--ghost { background: transparent; color: var(--t1); box-shadow: inset 0 0 0 1px var(--line); }
 .btn--ghost:hover { background: rgb(238 241 245 / 0.06); box-shadow: inset 0 0 0 1px var(--t3); }
 .btn[disabled] { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
@@ -104,8 +114,7 @@ p { margin: 0; color: var(--t2); text-wrap: pretty; max-width: 62ch; }
   color: var(--t1); font-weight: 500; font-size: 15px; text-decoration: none;
   padding-block: var(--s-3);
 }
-.link svg { width: 16px; height: 16px; transition: transform 0.3s var(--ease); color: var(--second); }
-.link:hover svg { transform: translateX(4px); }
+.link .arw { color: var(--second); transition: color 0.3s; }
 .link:hover { text-decoration: underline; text-decoration-color: var(--t3); }
 
 /* ── Header ───────────────────────────────────────────────────────────── */
@@ -167,20 +176,14 @@ p { margin: 0; color: var(--t2); text-wrap: pretty; max-width: 62ch; }
 /* ── Sections ────────────────────────────────────────────────────────── */
 .section { padding-block: clamp(80px, 10vw, 128px); }
 .section + .section { border-top: 1px solid var(--line); }
+/* Alternating band: every other topic sits on its own shade so sections read as separate */
+.band { background: var(--band); }
 .head { display: grid; gap: var(--s-4); margin-bottom: clamp(48px, 6vw, 80px); max-width: 720px; }
 .head-row { display: flex; align-items: end; justify-content: space-between; gap: var(--s-8); flex-wrap: wrap; margin-bottom: clamp(48px, 6vw, 80px); }
 .head-row .head { margin-bottom: 0; }
 
-/* Work grid */
-.work { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-6); }
-.work-card {
-  display: grid; gap: var(--s-6); align-content: start;
-  padding: var(--s-6); border-radius: var(--r);
-  background: var(--surface); box-shadow: var(--lift);
-  text-decoration: none;
-  transition: transform 0.4s var(--ease), background 0.4s;
-}
-.work-card:hover { transform: translateY(-4px); background: var(--surface-2); }
+
+/* Screenshot pair: desktop shot with a phone overlapping its corner */
 .shot { position: relative; padding-right: 18%; }
 .shot-desk { aspect-ratio: 16 / 10; border-radius: var(--r-sm); overflow: hidden; background: var(--surface-2); }
 .shot-desk img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
@@ -191,14 +194,12 @@ p { margin: 0; color: var(--t2); text-wrap: pretty; max-width: 62ch; }
   box-shadow: 0 16px 32px -8px rgb(0 0 0 / 0.7);
 }
 .shot-phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.work-meta { display: grid; gap: var(--s-2); }
-.work-meta .row { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
 .tag {
+  justify-self: start;
   display: inline-flex; align-items: center; height: 24px; padding: 0 var(--s-2);
   border-radius: 6px; font-size: 12px; font-weight: 500; color: var(--t2);
   background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line);
 }
-.work-card p { font-size: 15px; }
 
 /* Work page — large rows */
 .projects { display: grid; gap: clamp(64px, 8vw, 112px); }
@@ -225,7 +226,8 @@ p { margin: 0; color: var(--t2); text-wrap: pretty; max-width: 62ch; }
 .type li { display: flex; gap: var(--s-3); align-items: baseline; }
 .type li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 2px; background: var(--second); transform: translateY(-2px); }
 .photo { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r); overflow: hidden; background: var(--surface-2); }
-.photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.55) contrast(1.05) brightness(0.85); transition: filter 0.6s var(--ease), transform 0.8s var(--ease); }
+.photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.55) contrast(1.05) brightness(0.85); transition: filter 0.6s var(--ease), transform 0.8s var(--ease), opacity 0.5s var(--ease); }
+.js .photo > img { opacity: 0; }
 .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgb(14 16 20 / 0.55)); }
 .type:hover .photo img { filter: saturate(0.85) contrast(1.05) brightness(0.95); transform: scale(1.03); }
 
@@ -269,7 +271,8 @@ p { margin: 0; color: var(--t2); text-wrap: pretty; max-width: 62ch; }
 .facts dd { margin: 0; font: 500 20px/1.3 var(--f-head); letter-spacing: -0.015em; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6); align-items: start; }
 .draft { padding: var(--s-8); border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: var(--s-3); }
-.draft .tag { justify-self: start; }
+.draft .tag {
+  justify-self: start; justify-self: start; }
 
 /* Contact */
 .channels { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
@@ -323,6 +326,134 @@ a.channel:hover { background: var(--surface-2); }
 }
 .whats.show { opacity: 1; transform: none; pointer-events: auto; }
 .whats svg { width: 28px; height: 28px; }
+
+/* ── Clickable cards: lift + lighter on hover, corner chip turns lime ──── */
+.card-link { position: relative; display: block; color: inherit; text-decoration: none; transition: transform 0.4s var(--ease), background 0.4s, box-shadow 0.4s var(--ease); }
+.card-link:active { transform: translateY(-1px) scale(0.995); }
+/* Corner chip (stripe.com): says "this opens". Expand icon pushes outward when the card is hovered. */
+.chip {
+  position: absolute; top: var(--s-4); right: var(--s-4); z-index: 2;
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  background: var(--surface-2); color: var(--t1);
+  box-shadow: inset 0 0 0 1px var(--line), 0 4px 12px -4px rgb(0 0 0 / 0.6);
+  transition: background 0.3s var(--ease), color 0.3s, transform 0.4s var(--ease);
+}
+.chip svg { width: 18px; height: 18px; overflow: visible; }
+.chip .x1, .chip .x2 { transition: transform 0.4s var(--ease); }
+.card-link:is(:focus-visible, :active) .chip { background: var(--accent); color: var(--on-accent); transform: scale(1.08); }
+.card-link:is(:focus-visible, :active) .chip .x1 { transform: translate(1.5px, -1.5px); }
+.card-link:is(:focus-visible, :active) .chip .x2 { transform: translate(-1.5px, 1.5px); }
+
+/* Chevron that grows into an arrow ( > to -> ) on hover, focus and press */
+.arw { width: 16px; height: 16px; flex: none; overflow: visible; }
+.arw-line { stroke-dasharray: 10; stroke-dashoffset: 10; transition: stroke-dashoffset 0.35s var(--ease); }
+.arw-head { transition: transform 0.35s var(--ease); }
+:is(.link, .btn, .card-link, .go):is(:focus-visible, :active) .arw-line { stroke-dashoffset: 0; }
+:is(.link, .btn, .card-link, .go):is(:focus-visible, :active) .arw-head { transform: translateX(2px); }
+.go { display: inline-flex; align-items: center; gap: var(--s-2); color: var(--t1); font-weight: 500; font-size: 15px; }
+.go .arw { color: var(--second); }
+
+/* Icon buttons turn lime on press (and hover, below) */
+:is(.menu-btn, .whats) { transition: background 0.3s var(--ease), color 0.3s, transform 0.3s var(--ease), opacity 0.4s; }
+:is(.menu-btn, .whats):active { background: var(--accent); color: var(--on-accent); transform: scale(0.96); }
+
+@media (hover: hover) {
+  .card-link:hover, a.channel:hover { transform: translateY(-4px); background: var(--surface-2); box-shadow: var(--lift-hi); }
+  .card-link:hover .chip { background: var(--accent); color: var(--on-accent); transform: scale(1.08); }
+  .card-link:hover .chip .x1 { transform: translate(1.5px, -1.5px); }
+  .card-link:hover .chip .x2 { transform: translate(-1.5px, 1.5px); }
+  :is(.link, .btn, .card-link):hover .arw-line { stroke-dashoffset: 0; }
+  :is(.link, .btn, .card-link):hover .arw-head { transform: translateX(2px); }
+  .link:hover .arw, .card-link:hover .go .arw { color: var(--t1); }
+  :is(.menu-btn, .whats):hover { background: var(--accent); color: var(--on-accent); }
+}
+a.channel { transition: transform 0.4s var(--ease), background 0.4s, box-shadow 0.4s var(--ease); }
+
+/* ── Work deck (home): one card open, the rest folded to the side ───────
+   Pattern from supabase.com customer stories / stripe.com "What's happening".
+   Without JS: plain stacked cards. Phones: swipeable row of full cards. */
+.deck { --tab: 88px; --gap: 12px; display: grid; gap: var(--s-6); container-type: inline-size; }
+.deck-item { position: relative; border-radius: 16px; overflow: hidden; background: var(--surface); box-shadow: var(--lift); transition: width 0.8s var(--ease), background 0.3s, box-shadow 0.4s var(--ease), transform 0.4s var(--ease); }
+.deck-tab { display: none; }
+.deck-panel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); height: 100%; border-radius: inherit; }
+.deck-body { display: grid; align-content: space-between; gap: var(--s-8); padding: var(--s-8); }
+.deck-body > div { display: grid; gap: var(--s-3); }
+.deck-body h3 { font-size: clamp(24px, 2.2vw, 32px); }
+.deck-body p { font-size: 15px; }
+.deck-body .checklist { font-size: 15px; margin-top: var(--s-2); }
+.deck-foot { display: grid; gap: var(--s-2); }
+.deck-shot { display: flex; align-items: center; padding: var(--s-16) var(--s-8) var(--s-12) 0; }
+.deck-shot .shot { width: 100%; }
+.deck .card-link:hover, .deck .card-link:active { transform: none; background: none; box-shadow: none; }
+
+@media (min-width: 761px) {
+  .js .deck { display: flex; gap: var(--gap); height: clamp(480px, 44vw, 560px); }
+  .js .deck-item { flex: none; width: var(--tab); }
+  .js .deck-item.is-open { width: calc(100cqw - 3 * (var(--tab) + var(--gap))); }
+  .js .deck-panel { position: absolute; inset: 0 auto 0 0; width: calc(100cqw - 3 * (var(--tab) + var(--gap)));
+    opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0s linear 0.25s; }
+  .js .deck-item.is-open .deck-panel { opacity: 1; visibility: visible; transition: opacity 0.5s 0.25s, visibility 0s; }
+  .js .deck-tab {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    padding: var(--s-4) 0 var(--s-6); border: 0; background: none; color: var(--t2); cursor: pointer;
+    font: 500 15px/1 var(--f-head); letter-spacing: -0.01em;
+    transition: opacity 0.3s 0.3s, color 0.3s, visibility 0s 0.3s;
+  }
+  .js .deck-item.is-open .deck-tab { opacity: 0; visibility: hidden; transition: opacity 0.15s, visibility 0s 0.15s; }
+  .deck-tab:focus-visible { outline-offset: -4px; border-radius: 16px; }
+  .deck-thumb { width: 56px; height: 56px; border-radius: 12px; overflow: hidden; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+  .deck-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .deck-name { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+  .deck-plus { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); color: var(--t1); transition: background 0.3s, color 0.3s; }
+  .deck-plus svg { width: 14px; height: 14px; }
+  .deck-tab:is(:focus-visible, :active) .deck-plus { background: var(--accent); color: var(--on-accent); }
+}
+@media (min-width: 761px) and (hover: hover) {
+  .js .deck-item:not(.is-open):hover { background: var(--surface-2); box-shadow: var(--lift-hi); transform: translateY(-4px); }
+  .js .deck-item:not(.is-open):hover .deck-tab { color: var(--t1); }
+  .js .deck-item:not(.is-open):hover .deck-plus { background: var(--accent); color: var(--on-accent); }
+  .js .deck-item.is-open:hover { box-shadow: var(--lift-hi); background: var(--surface-2); }
+}
+@media (max-width: 760px) {
+  .deck {
+    display: flex; gap: var(--s-3); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin-inline: calc(var(--gutter) * -1); padding: var(--s-1) var(--gutter) var(--s-6); scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .deck::-webkit-scrollbar { display: none; }
+  .deck-item { flex: 0 0 86%; scroll-snap-align: start; }
+  .deck-panel { display: flex; flex-direction: column; }
+  .deck-shot { order: -1; padding: var(--s-16) var(--s-6) var(--s-4); }
+  .deck-body { padding: var(--s-4) var(--s-6) var(--s-6); gap: var(--s-6); }
+}
+
+/* Work page: the screenshot is a card that opens the demo */
+.shot.card-link { padding: var(--s-12) calc(14% + var(--s-8)) var(--s-8) var(--s-8); border-radius: 16px; background: var(--surface); box-shadow: var(--lift); }
+.shot.card-link .shot-phone { width: 20%; right: var(--s-8); bottom: var(--s-8); }
+@media (max-width: 760px) { .shot.card-link { padding-top: var(--s-16); } }
+
+/* ── Skeletons: shimmer until the real image arrives ───────────────────── */
+:is(.shot-desk, .shot-phone, .photo, .deck-thumb) {
+  background: linear-gradient(100deg, transparent 30%, rgb(238 241 245 / 0.06) 50%, transparent 70%) var(--surface-2);
+  background-size: 250% 100%; animation: sk 1.4s linear infinite;
+}
+:is(.shot-desk, .shot-phone, .photo, .deck-thumb):has(> img.ld) { animation: none; background: var(--surface-2); }
+.js :is(.shot-desk, .shot-phone, .deck-thumb) > img { opacity: 0; transition: opacity 0.5s var(--ease); }
+.js :is(.shot-desk, .shot-phone, .photo, .deck-thumb) > img.ld { opacity: 1; }
+@keyframes sk { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+/* Film skeleton: a phone-shaped placeholder until the first frame is drawn */
+.cine-sk {
+  position: absolute; left: 63%; top: 50%; translate: -50% -50%;
+  width: min(24vw, 44vh); aspect-ratio: 9 / 19; border-radius: 40px;
+  background: linear-gradient(100deg, transparent 30%, rgb(238 241 245 / 0.06) 50%, transparent 70%) var(--surface);
+  background-size: 250% 100%; animation: sk 1.4s linear infinite;
+  box-shadow: inset 0 0 0 1px var(--line); transition: opacity 0.6s var(--ease); pointer-events: none;
+}
+.cine.ready .cine-sk { opacity: 0; animation: none; }
+@media (max-width: 760px) { .cine-sk { left: 50%; top: 6%; translate: -50% 0; width: auto; height: 56%; border-radius: 32px; } }
+
+/* ── Section headings (lusion.co): enter at the centre, then slide into place. JS runs it. */
+.js :is(.section .head h2, .cta-in h2, .page-head h1):not(.slid) { opacity: 0; }
 
 /* Reveal: visible by default, animated only when JS runs */
 .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
@@ -386,4 +517,5 @@ a.channel:hover { background: var(--surface-2); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
   .js .reveal { opacity: 1; transform: none; }
+  .js :is(.section .head h2, .cta-in h2, .page-head h1) { opacity: 1; }
 }
