@@ -3,263 +3,136 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bayside Digital | Phone-first websites for local businesses</title>
-<meta name="description" content="Your customers look you up on their phone. Bayside Digital builds fast, phone-first websites for shops, restaurants and trades in Sariaya and beyond.">
-<meta property="og:title" content="Bayside Digital">
-<meta property="og:description" content="Phone-first websites for local businesses. Built in Sariaya.">
-<meta property="og:image" content="assets/frames/desktop/f_0193.webp">
-<meta name="theme-color" content="#0e1014">
+<title>Slateline Studio | Websites for local businesses</title>
+<meta name="description" content="Simple, fast websites for local businesses. One tap to call, map and opening hours, works on any phone. See a free sample for your type of business first.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Slateline Studio | Websites for local businesses">
+<meta property="og:description" content="See a free sample of your website before you decide.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="theme-color" content="#f4f4f1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/frames/desktop-avif/f_0001.avif" as="image" type="image/avif" media="(min-width: 761px)">
-<link rel="preload" href="assets/frames/mobile-avif/f_0001.avif" as="image" type="image/avif" media="(max-width: 760px) and (max-aspect-ratio: 4/5)">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="slateline.css">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 48 48"><g transform="translate(5 -1) skewX(-12)"><path class="mk-top" d="M40 6H20a9 9 0 0 0 0 18h20z"/><path class="mk-bot" d="M8 26.5h20a8.75 8.75 0 0 1 0 17.5H8z"/></g></symbol>
+  <symbol id="arw" viewBox="0 0 16 16"><path d="M2.5 8h10M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="tick" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="index.html" aria-label="Bayside Digital, home"><span class="brand-mark" aria-hidden="true"></span>Bayside Digital</a>
-    <a class="btn top-cta" href="contact.html">Start a project</a>
-    <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 8h16"/><path class="l2" d="M4 16h16"/></svg></button>
+    <a class="brand" href="./" aria-label="Slateline Studio, home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Slateline Studio</a>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="work.html">Work</a>
-      <a href="services.html">Services</a>
+      <a href="#samples">Samples</a>
+      <a href="#how">How it works</a>
       <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a class="btn" href="contact.html">Start a project</a>
     </nav>
+    <a class="btn btn--sm top-cta" href="https://m.me/61597244769790" target="_blank" rel="noopener">Message me</a>
+    <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
   </div>
 </header>
 
 <main id="content">
-  <!-- Opening film: scrubs with scroll. Each .moment shows in its progress range (0 to 1). -->
-  <section class="cine" aria-label="Introduction" style="--h: 420vh">
-    <div class="cine-stage">
-      <div class="cine-sk" aria-hidden="true"></div>
-      <canvas class="cine-canvas" aria-hidden="true"></canvas>
-      <div class="cine-shade" aria-hidden="true"></div>
-
-      <div class="moment" data-from="0" data-to="0.36">
-        <div class="wrap">
-          <div class="moment-card">
-            <div class="step-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            <h1>Your customers look you up on their phone. Right now they <span class="em">find nothing.</span></h1>
-            <p>I build fast, phone-first websites for local shops, restaurants and trades.</p>
-          </div>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <h1><span class="q">Your customers look you up on their phone.</span> Let them find you.</h1>
+        <p class="lead">Simple, fast websites for local businesses. See a free sample for your type of business first.</p>
+        <div class="acts">
+          <a class="btn" href="#samples">See samples for your business<svg aria-hidden="true"><use href="#arw"/></svg></a>
+          <a class="alt" href="https://m.me/61597244769790" target="_blank" rel="noopener">or message me</a>
         </div>
+        <ul class="ticks">
+          <li><svg aria-hidden="true"><use href="#tick"/></svg>One tap to call you</li>
+          <li><svg aria-hidden="true"><use href="#tick"/></svg>Map and opening hours</li>
+          <li><svg aria-hidden="true"><use href="#tick"/></svg>Works on any phone</li>
+        </ul>
       </div>
-
-      <div class="moment" data-from="0.4" data-to="0.72">
-        <div class="wrap">
-          <div class="moment-card">
-            <div class="step-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            <h2>I build what they're looking for: hours, menu, map, <span class="em">one-tap call.</span></h2>
-          </div>
-        </div>
-      </div>
-
-      <div class="moment" data-from="0.78" data-to="1">
-        <div class="wrap">
-          <div class="moment-card">
-            <div class="step-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            <h2>Phone-first websites for local businesses. <span class="em">Built in Sariaya.</span></h2>
-            <div class="btns">
-              <a class="btn" href="contact.html">Start a project<svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arw-line" d="M2.5 8h10"/><path class="arw-head" d="M6.5 4l4 4-4 4"/></svg></a>
-              <a class="btn btn--ghost" href="work.html">See the work<svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arw-line" d="M2.5 8h10"/><path class="arw-head" d="M6.5 4l4 4-4 4"/></svg></a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="cine-hint" aria-hidden="true"><span></span>Scroll</div>
-    </div>
-  </section>
-
-  <!-- Work -->
-  <section class="section" id="work">
-    <div class="wrap">
-      <div class="head-row reveal">
-        <div class="head">
-          <h2>Four demo sites, built for <span class="em">real kinds of business.</span></h2>
-          <p class="lead">Concept demos, not paying clients. Open any of them on your own phone.</p>
-        </div>
-        <a class="link" href="work.html">See all work<svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arw-line" d="M2.5 8h10"/><path class="arw-head" d="M6.5 4l4 4-4 4"/></svg></a>
-      </div>
-
-      <div class="deck" data-deck>
-        <article class="deck-item is-open">
-          <button class="deck-tab" type="button" aria-expanded="true" aria-controls="deck-mastervice"><span class="deck-thumb"><img src="assets/work/mastervice-phone.jpg" alt="" loading="lazy"></span><span class="deck-name">Mastervice Autoshop</span><span class="deck-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></span></button>
-          <a class="deck-panel card-link" id="deck-mastervice" href="https://codingodin1233.github.io/vicemaster-autorepair-website/" target="_blank" rel="noopener">
-            <span class="chip" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g class="x1"><path d="M9.5 2.5h4v4"/><path d="M13.5 2.5 9 7"/></g><g class="x2"><path d="M6.5 13.5h-4v-4"/><path d="M2.5 13.5 7 9"/></g></svg></span>
-            <div class="deck-body">
-              <div>
-                <h3>Mastervice Autoshop</h3>
-                <span class="tag">Concept demo</span>
-                <p>Auto repair · Lucena City &amp; Lopez, Quezon</p>
-                <ul class="checklist"><li>Services in tap-to-open cards</li><li>Open-now status and hours for both branches</li><li>Call the shop from every screen</li></ul>
-              </div>
-              <div class="deck-foot">
-                <span class="go">Open the live demo<svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arw-line" d="M2.5 8h10"/><path class="arw-head" d="M6.5 4l4 4-4 4"/></svg></span>
-                <span class="mono">codingodin1233.github.io<span class="sr"> (opens in a new tab)</span></span>
-              </div>
-            </div>
-            <div class="deck-shot">
-              <div class="shot">
-                <div class="shot-desk"><img src="assets/work/mastervice.jpg" alt="Mastervice Autoshop demo on desktop: headline 'Diagnosis first. Then the right fix.' beside a mechanic working under a car on a lift" loading="lazy" width="1280" height="800"></div>
-                <div class="shot-phone"><img src="assets/work/mastervice-phone.jpg" alt="Mastervice Autoshop demo on a phone with a Call button and an open-now status line" loading="lazy"></div>
-              </div>
-            </div>
-          </a>
-        </article>
-        <article class="deck-item">
-          <button class="deck-tab" type="button" aria-expanded="false" aria-controls="deck-tacos"><span class="deck-thumb"><img src="assets/work/tacos-phone.jpg" alt="" loading="lazy"></span><span class="deck-name">Tacos Las Amazonas</span><span class="deck-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></span></button>
-          <a class="deck-panel card-link" id="deck-tacos" href="demos/tacos-las-amazonas-v2.html" target="_blank" rel="noopener">
-            <span class="chip" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g class="x1"><path d="M9.5 2.5h4v4"/><path d="M13.5 2.5 9 7"/></g><g class="x2"><path d="M6.5 13.5h-4v-4"/><path d="M2.5 13.5 7 9"/></g></svg></span>
-            <div class="deck-body">
-              <div>
-                <h3>Tacos Las Amazonas</h3>
-                <span class="tag">Concept demo</span>
-                <p>Food truck · South Congress, Austin</p>
-                <ul class="checklist"><li>Menu in tabs, readable on a phone</li><li>Today's hours at the top</li><li>Call to order and directions in one tap</li></ul>
-              </div>
-              <div class="deck-foot">
-                <span class="go">Open the live demo<svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arw-line" d="M2.5 8h10"/><path class="arw-head" d="M6.5 4l4 4-4 4"/></svg></span>
-                <span class="mono">demos/tacos-las-amazonas-v2.html<span class="sr"> (opens in a new tab)</span></span>
-              </div>
-            </div>
-            <div class="deck-shot">
-              <div class="shot">
-                <div class="shot-desk"><img src="assets/work/tacos.jpg" alt="Tacos Las Amazonas demo on desktop: headline 'Tacos off the trompo, until 3 AM on weekends' over a plate of tacos" loading="lazy" width="1280" height="800"></div>
-                <div class="shot-phone"><img src="assets/work/tacos-phone.jpg" alt="Tacos Las Amazonas demo on a phone with Call to order and Get directions buttons" loading="lazy"></div>
-              </div>
-            </div>
-          </a>
-        </article>
-        <article class="deck-item">
-          <button class="deck-tab" type="button" aria-expanded="false" aria-controls="deck-yori"><span class="deck-thumb"><img src="assets/work/yori-phone.jpg" alt="" loading="lazy"></span><span class="deck-name">Yori Korean BBQ</span><span class="deck-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></span></button>
-          <a class="deck-panel card-link" id="deck-yori" href="demos/yori_business_v1.html" target="_blank" rel="noopener">
-            <span class="chip" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g class="x1"><path d="M9.5 2.5h4v4"/><path d="M13.5 2.5 9 7"/></g><g class="x2"><path d="M6.5 13.5h-4v-4"/><path d="M2.5 13.5 7 9"/></g></svg></span>
-            <div class="deck-body">
-              <div>
-                <h3>Yori Korean BBQ</h3>
-                <span class="tag">Concept demo</span>
-                <p>Korean BBQ · Malabon</p>
-                <ul class="checklist"><li>Full menu with photos</li><li>Opening hours and location</li><li>Floating call button on every screen</li></ul>
-              </div>
-              <div class="deck-foot">
-                <span class="go">Open the live demo<svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arw-line" d="M2.5 8h10"/><path class="arw-head" d="M6.5 4l4 4-4 4"/></svg></span>
-                <span class="mono">demos/yori_business_v1.html<span class="sr"> (opens in a new tab)</span></span>
-              </div>
-            </div>
-            <div class="deck-shot">
-              <div class="shot">
-                <div class="shot-desk"><img src="assets/work/yori.jpg" alt="Yori Korean BBQ demo on desktop: headline 'Good food. Great company. Yori moments.' over grilled meat" loading="lazy" width="1280" height="800"></div>
-                <div class="shot-phone"><img src="assets/work/yori-phone.jpg" alt="Yori Korean BBQ demo on a phone with Plan your visit button and a floating Call Yori button" loading="lazy"></div>
-              </div>
-            </div>
-          </a>
-        </article>
-        <article class="deck-item">
-          <button class="deck-tab" type="button" aria-expanded="false" aria-controls="deck-speed-auto"><span class="deck-thumb"><img src="assets/work/speed-auto-phone.jpg" alt="" loading="lazy"></span><span class="deck-name">Speed Auto Repair</span><span class="deck-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></span></button>
-          <a class="deck-panel card-link" id="deck-speed-auto" href="demos/speed-auto-service-repair_.html" target="_blank" rel="noopener">
-            <span class="chip" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g class="x1"><path d="M9.5 2.5h4v4"/><path d="M13.5 2.5 9 7"/></g><g class="x2"><path d="M6.5 13.5h-4v-4"/><path d="M2.5 13.5 7 9"/></g></svg></span>
-            <div class="deck-body">
-              <div>
-                <h3>Speed Auto Repair</h3>
-                <span class="tag">Concept demo</span>
-                <p>Auto repair · Gadsden, Alabama</p>
-                <ul class="checklist"><li>Hours and location table</li><li>Call, directions and request bar</li><li>Appointment request form</li></ul>
-              </div>
-              <div class="deck-foot">
-                <span class="go">Open the live demo<svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arw-line" d="M2.5 8h10"/><path class="arw-head" d="M6.5 4l4 4-4 4"/></svg></span>
-                <span class="mono">demos/speed-auto-service-repair_.html<span class="sr"> (opens in a new tab)</span></span>
-              </div>
-            </div>
-            <div class="deck-shot">
-              <div class="shot">
-                <div class="shot-desk"><img src="assets/work/speed-auto.jpg" alt="Speed Auto Repair demo on desktop showing shop hours and location" loading="lazy" width="1280" height="800"></div>
-                <div class="shot-phone"><img src="assets/work/speed-auto-phone.jpg" alt="Speed Auto Repair demo on a phone with a Call button and a bottom bar for Call, Directions and Request" loading="lazy"></div>
-              </div>
-            </div>
-          </a>
-        </article>
+      <div class="phones" aria-hidden="true">
+        <div class="phone a"><div class="scr"><img src="assets/samples/carwash-phone.webp" alt="" width="585" height="1266" fetchpriority="high"></div><span class="tag">Car wash sample</span></div>
+        <div class="phone b"><div class="scr"><img src="assets/samples/food-phone.webp" alt="" width="585" height="1266"></div><span class="tag">Food sample</span></div>
       </div>
     </div>
   </section>
 
-  <!-- What I build -->
-  <section class="section band" id="build">
+  <section class="block band" id="samples">
     <div class="wrap">
-      <div class="head reveal">
-        <h2>Sites for the businesses on <span class="em">your street.</span></h2>
-        <p class="lead">Each one answers the first question your customer asks.</p>
+      <div class="head">
+        <h2>Pick your business.</h2>
+        <p>Each sample opens in a new tab. Yours gets your own name, colours, photos and services.</p>
       </div>
-      <div class="types">
-        <article class="type reveal">
-          <div class="type-name"><h3>Restaurants &amp; food trucks</h3><p class="type-q">"What's on the menu tonight?"</p></div>
-          <ul><li>Menu people can read on a phone</li><li>Today's hours and location</li><li>Tap to call or get directions</li></ul>
-          <div class="photo"><img src="assets/photos/food.webp" alt="Skewers of grilled meat over a charcoal grill" loading="lazy" width="1400" height="933"></div>
-        </article>
-        <article class="type reveal">
-          <div class="type-name"><h3>Auto shops</h3><p class="type-q">"Are you open, and can you fit me in?"</p></div>
-          <ul><li>Clear list of services</li><li>Shop hours and map</li><li>Call or request an appointment</li></ul>
-          <div class="photo"><img src="assets/photos/auto.webp" alt="A car on a lift in a clean, empty garage" loading="lazy" width="1400" height="933"></div>
-        </article>
-        <article class="type reveal">
-          <div class="type-name"><h3>Lawn care &amp; trades</h3><p class="type-q">"Do you cover my area, and how do I get a quote?"</p></div>
-          <ul><li>Services and service area</li><li>Project photos</li><li>Quote by call, email or WhatsApp</li></ul>
-          <div class="photo"><img src="assets/photos/lawn.webp" alt="A well-kept lawn in a backyard with a wooden fence" loading="lazy" width="1400" height="933"></div>
-        </article>
-        <article class="type reveal">
-          <div class="type-name"><h3>Shops &amp; cafés</h3><p class="type-q">"Are you open, and do you have it?"</p></div>
-          <ul><li>Opening hours up top</li><li>What you sell, with photos</li><li>Directions in one tap</li></ul>
-          <div class="photo"><img src="assets/photos/shop.webp" alt="A bright café interior with wooden tables and hanging lamps" loading="lazy" width="1400" height="933"></div>
-        </article>
-      </div>
+      <ul class="types">
+        <li><a class="type" href="https://preset-websites.vercel.app/#auto-repair" target="_blank" rel="noopener">
+          <span class="type-top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><h3>Auto repair</h3></span><p>Car and motorcycle repair, aircon and auto electrical.</p><span class="go">See sample<svg aria-hidden="true"><use href="#arw"/></svg></span></a></li>
+        <li><a class="type" href="https://preset-websites.vercel.app/#carwash" target="_blank" rel="noopener">
+          <span class="type-top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l1.5-4.5A2 2 0 0 1 8.4 7h7.2a2 2 0 0 1 1.9 1.5L19 13M4 13h16v4H4zM7 17v2M17 17v2M8 3.5c0 1-1 1.5-1 2.5M12 3c0 1-1 1.5-1 2.5M16 3.5c0 1-1 1.5-1 2.5"/></svg></span><h3>Car wash</h3></span><p>Car wash, detailing and motorcycle wash.</p><span class="go">See sample<svg aria-hidden="true"><use href="#arw"/></svg></span></a></li>
+        <li><a class="type" href="https://preset-websites.vercel.app/#salon-barber" target="_blank" rel="noopener">
+          <span class="type-top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg></span><h3>Salon and barber</h3></span><p>Salons, barbershops, nails and hair spa.</p><span class="go">See sample<svg aria-hidden="true"><use href="#arw"/></svg></span></a></li>
+        <li><a class="type" href="https://preset-websites.vercel.app/#food" target="_blank" rel="noopener">
+          <span class="type-top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18M5 11a7 7 0 0 0 14 0M12 4v2M8.5 5l.5 1.5M15.5 5l-.5 1.5M9 21h6"/></svg></span><h3>Food</h3></span><p>Restaurants, cafés and small eateries.</p><span class="go">See sample<svg aria-hidden="true"><use href="#arw"/></svg></span></a></li>
+        <li><a class="type" href="https://preset-websites.vercel.app/#clinic-dental" target="_blank" rel="noopener">
+          <span class="type-top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5c-1.5-1.5-5-2-6.5.5S5 12 6 15s1.5 5 3 5 1.5-4 3-4 1.5 4 3 4 2-2 3-5 .5-6.5-1-9-5-2-5.5-.5z"/></svg></span><h3>Clinic and dental</h3></span><p>Dental and small medical clinics.</p><span class="go">See sample<svg aria-hidden="true"><use href="#arw"/></svg></span></a></li>
+        <li><a class="type" href="https://preset-websites.vercel.app/#hardware" target="_blank" rel="noopener">
+          <span class="type-top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l5 5-3 3-5-5zM12 7L4 15l5 5 8-8"/></svg></span><h3>Hardware</h3></span><p>Hardware and construction supply stores.</p><span class="go">See sample<svg aria-hidden="true"><use href="#arw"/></svg></span></a></li>
+        <li><a class="type" href="https://preset-websites.vercel.app/#construction" target="_blank" rel="noopener">
+          <span class="type-top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V11l7-6 7 6v10M9 21v-6h6v6"/></svg></span><h3>Construction</h3></span><p>Builders, renovation, roofing and painting.</p><span class="go">See sample<svg aria-hidden="true"><use href="#arw"/></svg></span></a></li>
+        <li><a class="type" href="https://preset-websites.vercel.app/#resort-events" target="_blank" rel="noopener">
+          <span class="type-top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M5 12H2M22 12h-3M6 6l2 2M18 6l-2 2M8 12a4 4 0 0 1 8 0M2 17c2 0 2-1.5 4-1.5S8 17 10 17s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 21c2 0 2-1.5 4-1.5S8 21 10 21s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/></svg></span><h3>Resort and events</h3></span><p>Resorts, pools and event venues.</p><span class="go">See sample<svg aria-hidden="true"><use href="#arw"/></svg></span></a></li>
+      </ul>
+      <a class="cine-link" href="cinematic.html">
+        <span><strong>Want something more cinematic?</strong><p>See a sample with a film that plays as you scroll.</p></span>
+        <span class="go">See the cinematic sample<svg aria-hidden="true"><use href="#arw"/></svg></span>
+      </a>
     </div>
   </section>
 
-  <!-- Process -->
-  <section class="section" id="process">
+  <section class="block" id="includes">
     <div class="wrap">
-      <div class="head reveal">
-        <h2>Three steps. <span class="em">You sign off on each.</span></h2>
-      </div>
+      <div class="head"><h2><span class="q">Every website includes</span> what your customers look for.</h2></div>
+      <ul class="includes">
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><div><h3>Built for phones first</h3><p>Most of your customers will see it on a phone, so it's designed for that.</p></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><h3>One tap to call or message</h3><p>Call and Messenger buttons stay in reach on every page.</p></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><h3>Map and opening hours</h3><p>People see where you are and if you're open now.</p></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span><div><h3>Your services and prices</h3><p>The answers to the questions customers keep asking you.</p></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H12L11 22l8.5-11.5H12z"/></svg></span><div><h3>Fast to load</h3><p>Small, light pages that open quickly, even on mobile data.</p></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><div><h3>Ready for Google</h3><p>Set up with the basics Google needs to show your business.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block band" id="how">
+    <div class="wrap">
+      <div class="head"><h2><span class="q">See it first.</span> Then decide.</h2></div>
       <ol class="steps">
-        <li class="reveal"><h3>Talk</h3><p>You tell me about your business, your customers and what they keep asking you.</p></li>
-        <li class="reveal"><h3>Proof</h3><p>I build the site and send you a link to check on your own phone. You say what to change.</p></li>
-        <li class="reveal"><h3>Live</h3><p>When you're happy, the site goes live and your customers can find you.</p></li>
+        <li><h3>Message me</h3><p>Tell me your business name and what you do. A few photos help, but they're not required.</p></li>
+        <li><h3>Get a free sample</h3><p>I build a sample homepage for your business and send you the link to check on your phone.</p></li>
+        <li><h3>Decide</h3><p>Like it? We finish it together and put it live. If not, no pressure, no commitment.</p></li>
       </ol>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="section cta" id="start">
-    <div class="flow" aria-hidden="true"></div>
-    <div class="wrap cta-in reveal">
-      <h2>Let your customers <span class="em">find you.</span></h2>
-      <p class="lead">Tell me your business name, what you sell and where you are. I'll reply with how your site could work.</p>
-      <a class="btn" href="contact.html">Start a project<svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arw-line" d="M2.5 8h10"/><path class="arw-head" d="M6.5 4l4 4-4 4"/></svg></a>
+  <section class="close" id="message">
+    <div class="wrap">
+      <h2>Curious what your business could look like?</h2>
+      <p>Send me your business name and what you do. I'll make a free sample homepage for you.</p>
+      <a class="btn" href="https://m.me/61597244769790" target="_blank" rel="noopener">Message me on Messenger<svg aria-hidden="true"><use href="#arw"/></svg></a>
     </div>
   </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-in">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Bayside Digital</a>
-    <nav aria-label="Footer"><a href="work.html">Work</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
-    <div class="foot-small">
-      <span>Sariaya · © <span data-year></span> Bayside Digital</span>
-      <span>Opening film is AI-generated. Photos on <a href="https://unsplash.com" rel="noopener" target="_blank">Unsplash</a> by Nita Anggraeni Goenawan, Markus Spiske, Alexandra Gold and Shawn.</span>
-    </div>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="./"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Slateline Studio</a>
+    <nav aria-label="Footer"><a href="#samples">Samples</a><a href="about.html">About</a><a href="cinematic.html">Cinematic sample</a><a href="https://m.me/61597244769790" target="_blank" rel="noopener">Messenger</a></nav>
+    <span>© <span data-year>2026</span> Slateline Studio</span>
   </div>
 </footer>
 
-<a class="whats" aria-label="Chat on WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg></a>
-
-<script src="config.js"></script>
-<script src="app.js"></script>
+<script src="slateline.js"></script>
 </body>
 </html>

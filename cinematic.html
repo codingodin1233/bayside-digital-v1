@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinematic sample | Slateline Studio</title>
+<meta name="description" content="A sample of a cinematic website by Slateline Studio: a short film that plays as you scroll.">
+<meta property="og:title" content="Cinematic sample | Slateline Studio">
+<meta property="og:description" content="A website with a film that plays as you scroll.">
+<meta property="og:image" content="assets/frames/desktop/f_0193.webp">
+<meta name="theme-color" content="#0e1014">
+<link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/frames/desktop-avif/f_0001.avif" as="image" type="image/avif" media="(min-width: 761px)">
+<link rel="preload" href="assets/frames/mobile-avif/f_0001.avif" as="image" type="image/avif" media="(max-width: 760px) and (max-aspect-ratio: 4/5)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<style>.brand-svg { width: 28px; height: 28px; flex: none; }</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="./" aria-label="Slateline Studio, home"><svg class="brand-svg" viewBox="0 0 48 48" aria-hidden="true"><g transform="translate(5 -1) skewX(-12)"><path fill="#fff" d="M40 6H20a9 9 0 0 0 0 18h20z"/><path fill="#c8ff3d" d="M8 26.5h20a8.75 8.75 0 0 1 0 17.5H8z"/></g></svg>Slateline Studio</a>
+    <a class="btn top-cta" href="https://m.me/61597244769790" target="_blank" rel="noopener">Message me</a>
+    <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 8h16"/><path class="l2" d="M4 16h16"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="./">Home</a>
+      <a href="./#samples">Samples</a>
+      <a href="about.html">About</a>
+      <a class="btn" href="https://m.me/61597244769790" target="_blank" rel="noopener">Message me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+  <!-- Opening film: scrubs with scroll. Each .moment shows in its progress range (0 to 1). -->
+  <section class="cine" aria-label="Introduction" style="--h: 420vh">
+    <div class="cine-stage">
+      <div class="cine-sk" aria-hidden="true"></div>
+      <canvas class="cine-canvas" aria-hidden="true"></canvas>
+      <div class="cine-shade" aria-hidden="true"></div>
+
+      <div class="moment" data-from="0" data-to="0.36">
+        <div class="wrap">
+          <div class="moment-card">
+            <div class="step-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h1>Your customers look you up on their phone. Right now they <span class="em">find nothing.</span></h1>
+            <p>I build fast, phone-first websites for local shops, restaurants and trades.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="moment" data-from="0.4" data-to="0.72">
+        <div class="wrap">
+          <div class="moment-card">
+            <div class="step-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h2>I build what they're looking for: hours, menu, map, <span class="em">one-tap call.</span></h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="moment" data-from="0.78" data-to="1">
+        <div class="wrap">
+          <div class="moment-card">
+            <div class="step-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h2>This is a cinematic sample. <span class="em">Want one like it?</span></h2>
+            <div class="btns">
+              <a class="btn" href="https://m.me/61597244769790" target="_blank" rel="noopener">Message me<svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arw-line" d="M2.5 8h10"/><path class="arw-head" d="M6.5 4l4 4-4 4"/></svg></a>
+              <a class="btn btn--ghost" href="./#samples">See all samples<svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arw-line" d="M2.5 8h10"/><path class="arw-head" d="M6.5 4l4 4-4 4"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cine-hint" aria-hidden="true"><span></span>Scroll</div>
+    </div>
+  </section>
+
+  <section class="section cta" id="start">
+    <div class="flow" aria-hidden="true"></div>
+    <div class="wrap cta-in reveal">
+      <h2>Let your customers <span class="em">find you.</span></h2>
+      <p class="lead">Send me your business name and what you do. I'll make a free sample homepage for you.</p>
+      <a class="btn" href="https://m.me/61597244769790" target="_blank" rel="noopener">Message me on Messenger<svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arw-line" d="M2.5 8h10"/><path class="arw-head" d="M6.5 4l4 4-4 4"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="./"><svg class="brand-svg" viewBox="0 0 48 48" aria-hidden="true"><g transform="translate(5 -1) skewX(-12)"><path fill="#fff" d="M40 6H20a9 9 0 0 0 0 18h20z"/><path fill="#c8ff3d" d="M8 26.5h20a8.75 8.75 0 0 1 0 17.5H8z"/></g></svg>Slateline Studio</a>
+    <nav aria-label="Footer"><a href="./">Home</a><a href="./#samples">Samples</a><a href="about.html">About</a><a href="https://m.me/61597244769790" target="_blank" rel="noopener">Messenger</a></nav>
+    <div class="foot-small">
+      <span>© <span data-year></span> Slateline Studio</span>
+      <span>Opening film is AI-generated.</span>
+    </div>
+  </div>
+</footer>
+
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

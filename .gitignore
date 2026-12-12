@@ -1,0 +1,11 @@
+# Only the website goes to GitHub (DESIGN-RULES.md, 2026-12-10). Notes, sources and tool files stay on this computer.
+README.md
+brief.json
+briefing-site.md
+manifesto-video.md
+prompts-used.md
+gemini imgae/
+source/
+site/
+.impeccable/
+*.local.*
